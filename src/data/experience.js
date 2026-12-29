@@ -29,6 +29,9 @@ export const experience = [
       "Added class-wise visual summaries and downloadable PDF reports using Plotly and ReportLab.",
     ],
     projectAnchor: "#project-heritagelens-ai",
+    demoUrl: "https://heritagelensai.streamlit.app/Image_Detection",
+    repoUrl:
+      "https://github.com/hareeshamanchi/HareeshAmanchi_detectionapp_SBDEC2025-",
     certificateUrl:
       "/certificates/infosys-springboard-internship-6-archaeological-mapping.pdf",
   },

@@ -2,7 +2,7 @@ export const projects = [
   {
     id: "vaidyasthana",
     title: "Vaidyasthana",
-    subtitle: "Healthcare records and medical report analysis platform",
+    subtitle: "Multi-hospital healthcare records & report analysis platform",
     featured: true,
     screenshot: "/screenshots/vaidyasthana.png",
     screenshotAlt: "Vaidyasthana web application home screen",
@@ -15,16 +15,18 @@ export const projects = [
       "Azure Document Intelligence",
       "Azure OpenAI",
       "JWT",
+      "Google OAuth",
+      "Socket.IO",
     ],
     caseStudy: {
       problem:
-        "Patients often store prescriptions and lab reports across separate clinics, making repeat consultations slow and error-prone when doctors review past history.",
+        "Patients often keep prescriptions and lab reports scattered across clinics, making repeat consultations slow and error-prone when doctors review past history.",
       constraint:
-        "Medical documents need authenticated access, file storage separated from database metadata, and automated extraction so scans become readable without manual re-entry.",
+        "Multi-hospital records need strict tenant separation, authenticated access, cloud file storage separate from metadata, and automated extraction for scanned reports.",
       decision:
-        "Built a React 19 frontend and Node.js/Express backend with MongoDB, JWT authentication, bcrypt password hashing, and role-aware user records. Stored uploaded files in Azure Blob Storage, extracted layout text and tables with Azure Document Intelligence, and generated structured JSON summaries of abnormal parameters and follow-up suggestions via Azure OpenAI.",
+        "Built a React 19 frontend and Node.js/Express backend with MongoDB, JWT, Google OAuth, Socket.IO real-time updates, hospitalId tenant isolation, and role-based permissions. Stored files in Azure Blob Storage, extracted layout text/tables with Azure Document Intelligence, and generated structured JSON report summaries via Azure OpenAI.",
       result:
-        "Deployed live frontend and backend for report upload, OCR extraction, and structured summary viewing. Note: the free Render demo host may take a moment to wake up.",
+        "Deployed live frontend and backend for multi-hospital report upload, OCR extraction, and structured summaries. Free Render hosting may take a moment to wake.",
     },
     demoUrl: "https://vaidyasthana-frontend.onrender.com/",
     demoNote: "Hosted on Render free tier — may take a moment to wake.",
@@ -70,8 +72,8 @@ export const projects = [
     title: "HeritageLens AI",
     subtitle: "Infosys Springboard 6.0 · Archaeological site mapping",
     featured: false,
-    screenshot: null,
-    screenshotAlt: null,
+    screenshot: "/screenshots/heritagelens.png",
+    screenshotAlt: "HeritageLens AI Streamlit image detection interface",
     stack: ["Python", "PyTorch", "YOLO11", "OpenCV", "Streamlit", "Plotly"],
     caseStudy: {
       problem:
@@ -83,9 +85,13 @@ export const projects = [
       result:
         "Delivered an end-to-end detection, summary dashboard, and downloadable PDF reporting workflow for reviewing archaeological imagery and sharing results offline.",
     },
-    demoUrl: null,
-    repos: [],
-    repoNote: "Repository confirmation pending before publishing link.",
+    demoUrl: "https://heritagelensai.streamlit.app/Image_Detection",
+    repos: [
+      {
+        label: "Repo",
+        url: "https://github.com/hareeshamanchi/HareeshAmanchi_detectionapp_SBDEC2025-",
+      },
+    ],
   },
   {
     id: "truthgrid",
@@ -106,7 +112,15 @@ export const projects = [
         "Completed a working full-stack prototype demonstrating Spring Boot REST API architecture, JWT security, and role-based React views ready for recruiter walkthroughs.",
     },
     demoUrl: null,
-    repos: [],
-    repoNote: "Public repository link will be added once confirmed.",
+    repos: [
+      {
+        label: "Frontend Repo",
+        url: "https://github.com/hareeshamanchi/truthgrid-frontend",
+      },
+      {
+        label: "Backend Repo",
+        url: "https://github.com/hareeshamanchi/truthgrid-backend",
+      },
+    ],
   },
 ];
