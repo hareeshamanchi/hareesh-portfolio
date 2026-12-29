@@ -1,0 +1,174 @@
+[
+  {
+    "id": "oracle-oci-genai-professional-2025",
+    "title": "Oracle Cloud Infrastructure 2025 Certified Generative AI Professional",
+    "issuer": "Oracle University",
+    "category": "Oracle",
+    "date": "October 28, 2025",
+    "validUntil": "October 28, 2027",
+    "credentialId": "323128894OCI25GAIOCP",
+    "verifyUrl": null,
+    "file": "oracle-oci-2025-generative-ai-professional.pdf"
+  },
+  {
+    "id": "oracle-oci-ai-foundations-2025",
+    "title": "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
+    "issuer": "Oracle University",
+    "category": "Oracle",
+    "date": "October 18, 2025",
+    "validUntil": "October 18, 2027",
+    "credentialId": "323128894OCI25AICFA",
+    "verifyUrl": null,
+    "file": "oracle-oci-2025-ai-foundations-associate.pdf"
+  },
+  {
+    "id": "microsoft-fabric-analytics-engineer-associate",
+    "title": "Microsoft Certified: Fabric Analytics Engineer Associate",
+    "issuer": "Microsoft",
+    "category": "Technical",
+    "date": "August 8, 2026",
+    "validUntil": "August 9, 2027",
+    "credentialId": "B3C8D29DB48E7903 · Cert L14DDE-D3B489",
+    "verifyUrl": null,
+    "file": "microsoft-fabric-analytics-engineer-associate.pdf"
+  },
+  {
+    "id": "github-foundations-microsoft",
+    "title": "GitHub Foundations",
+    "issuer": "Microsoft",
+    "category": "Technical",
+    "date": "September 2, 2026",
+    "validUntil": "September 3, 2028",
+    "credentialId": "B1F2270730203D94 · Cert J05EB8-07C7D8",
+    "verifyUrl": null,
+    "file": "github-foundations-microsoft.pdf"
+  },
+  {
+    "id": "scaler-java-fundamentals",
+    "title": "Java Course - Mastering the Fundamentals",
+    "issuer": "Scaler Topics",
+    "category": "Technical",
+    "date": "22 June 2026",
+    "note": "86 video tutorials · 12 modules · 9 challenges",
+    "credentialId": null,
+    "verifyUrl": null,
+    "file": "scaler-java-mastering-the-fundamentals.pdf"
+  },
+  {
+    "id": "infosys-ai-primer",
+    "title": "Artificial Intelligence Primer Certification",
+    "issuer": "Infosys Springboard",
+    "category": "Technical",
+    "date": "June 9, 2025",
+    "credentialId": null,
+    "verifyUrl": "https://verify.onwingspan.com",
+    "file": "artificial-intelligence-primer-certification.pdf"
+  },
+  {
+    "id": "infosys-principles-of-genai",
+    "title": "Principles of Generative AI Certification",
+    "issuer": "Infosys Springboard",
+    "category": "Technical",
+    "date": "June 9, 2025",
+    "credentialId": null,
+    "verifyUrl": "https://verify.onwingspan.com",
+    "file": "principles-of-generative-ai-certification.pdf"
+  },
+  {
+    "id": "ethnotech-full-stack-java-internship",
+    "title": "Full Stack Java Development Internship",
+    "issuer": "Ethnotech Academy (NSDC / MITS)",
+    "category": "Training",
+    "date": "25 May – 25 July 2026",
+    "credentialId": null,
+    "verifyUrl": null,
+    "file": "ethnotech-full-stack-java-internship.pdf"
+  },
+  {
+    "id": "hcl-guvi-employability-enhancement",
+    "title": "Employability Enhancement Program",
+    "issuer": "HCL GUVI & MITS",
+    "category": "Training",
+    "date": "2 Jan – 20 May 2026",
+    "note": "150 hours",
+    "credentialId": null,
+    "verifyUrl": null,
+    "file": "hcl-guvi-employability-enhancement-program.png"
+  },
+  {
+    "id": "infosys-springboard-internship-6",
+    "title": "Internship 6.0 (B4-5): Development of AI-Driven Archaeological Site Mapping",
+    "issuer": "Infosys Springboard",
+    "category": "Training",
+    "date": "October 6 – December 10, 2025",
+    "note": "Issued January 27, 2026",
+    "credentialId": null,
+    "verifyUrl": "https://verify.onwingspan.com",
+    "file": "infosys-springboard-internship-6-archaeological-mapping.pdf"
+  },
+  {
+    "id": "inspire-softech-aicte-ml-internship",
+    "title": "AICTE Internship: Mastering Machine Learning — Designing Intelligent AI Systems",
+    "issuer": "Inspire Softech Solutions",
+    "category": "Training",
+    "date": "23 June – 18 August 2025",
+    "credentialId": "AICTE Corp ID 61b87f72e161b1639481202",
+    "verifyUrl": "https://www.edinztech.com/verify/",
+    "file": "inspire-softech-aicte-ml-internship.pdf"
+  },
+  {
+    "id": "hcl-guvi-hackathon-2026-winner",
+    "title": "Winner — HCL GUVI Hackathon 2026 (Certificate of Excellence)",
+    "issuer": "HCL GUVI & MITS",
+    "category": "Other",
+    "date": "May 19–20, 2026",
+    "note": "Team: knockout",
+    "credentialId": null,
+    "verifyUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7462903627284922369/",
+    "file": "hcl-guvi-hackathon-2026-winner.jpg"
+  },
+  {
+    "id": "nptel-incubation-entrepreneurship",
+    "title": "Understanding Incubation and Entrepreneurship",
+    "issuer": "NPTEL (IIT Bombay)",
+    "category": "Other",
+    "date": "Jan–Apr 2025",
+    "note": "Elite · 90% · 12-week course",
+    "credentialId": "NPTEL25DE07S550800473",
+    "verifyUrl": null,
+    "file": "understanding-incubation-and-entrepreneurship.pdf"
+  },
+  {
+    "id": "nptel-design-technology-innovation",
+    "title": "Design, Technology and Innovation",
+    "issuer": "NPTEL (IIT Bombay)",
+    "category": "Other",
+    "date": "Jan–Mar 2025",
+    "note": "Elite · 72% · 8-week course",
+    "credentialId": "NPTEL25DE01S631300944",
+    "verifyUrl": null,
+    "file": "design-technology-and-innovation.pdf"
+  },
+  {
+    "id": "nptel-german-i",
+    "title": "German - I",
+    "issuer": "NPTEL (IIT Madras)",
+    "category": "Other",
+    "date": "Jul–Oct 2024",
+    "note": "55% · 12-week course",
+    "credentialId": "NPTEL24HS130S756700879",
+    "verifyUrl": null,
+    "file": "german-i.pdf"
+  },
+  {
+    "id": "nptel-effective-writing",
+    "title": "Effective Writing",
+    "issuer": "NPTEL (IIT Roorkee)",
+    "category": "Other",
+    "date": "Jan–Feb 2024",
+    "note": "Elite · 61% · 4-week course",
+    "credentialId": "NPTEL24HS23S341300499",
+    "verifyUrl": null,
+    "file": "effective-writing.pdf"
+  }
+]

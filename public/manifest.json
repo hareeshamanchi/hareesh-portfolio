@@ -1,11 +1,12 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Hareesh",
+  "name": "Hareesh Amanchi — Portfolio",
+  "description": "Portfolio of Hareesh Amanchi, Java Full Stack + AI/ML Developer graduating 2027.",
   "icons": [
     {
-      "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "src": "hareesh_icon.png",
+      "type": "image/png",
+      "sizes": "192x192"
     },
     {
       "src": "logo192.png",
@@ -18,8 +19,8 @@
       "sizes": "512x512"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#4F46E5",
+  "background_color": "#FFFFFF"
 }

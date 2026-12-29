@@ -1,142 +1,104 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { ArrowDownRight, FileText, Mail } from "lucide-react";
+import { profile } from "../data/profile.js";
+import { GitHubIcon, LinkedInIcon } from "./Icons.jsx";
 
 export default function HeroSection() {
-  const scrollToProjects = () => {
-    document
-      .getElementById("projects")
-      ?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <section
       id="home"
-      className="min-h-screen bg-[#0A0A0F] relative overflow-hidden flex flex-col items-center justify-center px-4"
+      className="bg-bg py-20 sm:py-28 px-4 sm:px-6 border-b border-border"
     >
-      <div
-        className="absolute inset-0 z-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
+      <div className="max-w-5xl mx-auto">
+        <div className="max-w-3xl">
+          <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono border border-border bg-bg-alt text-accent mb-6">
+            <span
+              className="w-2 h-2 rounded-full bg-status-dot shrink-0"
+              aria-hidden="true"
+            />
+            {profile.availability}
+          </p>
 
-      <div
-        className="absolute w-[600px] h-[600px] z-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%)",
-        }}
-      />
-
-      <motion.div className="relative z-10 flex flex-col items-center text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0 }}
-        >
-          <span className="inline-block mb-7 px-4 py-1.5 rounded-full border border-[#10B981]/20 bg-[#0D1F17] text-[#10B981] font-mono text-xs">
-            🟢 Open to internships · Summer 2026
-          </span>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-        >
-          <h1 className="text-[40px] sm:text-[68px] leading-none font-extrabold tracking-tight text-[#F1F0FF] mb-3">
-            Hareesh Amanchi
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-fg leading-[1.08] mb-4">
+            {profile.name}
           </h1>
-        </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
-          <p className="text-lg sm:text-[22px] font-medium text-[#8B8BA0] mb-5">
-            Full Stack Developer & AI Engineer
+          <p className="text-xl sm:text-2xl font-semibold text-accent mb-4">
+            {profile.role}
           </p>
-        </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          <p className="max-w-[520px] mx-auto mb-9 text-base text-[#8B8BA0] leading-relaxed">
-            Computer Science undergraduate at MITS, Andhra Pradesh · CGPA 8.81.
-            Building AI applications, clean web interfaces, and competing in
-            national hackathons.
+          <p className="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mb-8">
+            {profile.tagline}
           </p>
-        </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="mb-12"
-        >
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button
-              onClick={scrollToProjects}
-              className="bg-[#6366F1] text-white font-semibold text-sm px-7 py-3.5 rounded-[10px] hover:bg-[#818CF8] hover:scale-[1.02] transition-all duration-200"
+          <ul
+            aria-label="Key highlights"
+            className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-fg font-medium mb-10"
+          >
+            {profile.proofStrip.map((item, idx) => (
+              <li key={item} className="inline-flex items-center gap-4">
+                <span>{item}</span>
+                {idx < profile.proofStrip.length - 1 && (
+                  <span
+                    className="hidden sm:inline text-muted"
+                    aria-hidden="true"
+                  >
+                    ·
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent hover:bg-accent-hover text-accent-on text-sm font-semibold transition-colors"
             >
-              View My Projects
-            </button>
+              <span>View projects</span>
+              <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
+            </a>
 
             <a
-              href="/resume.pdf"
+              href={profile.resumeUrl}
               download
-              className="text-center bg-transparent text-[#F1F0FF] font-semibold text-sm px-7 py-3.5 rounded-[10px] border border-[#1E1E2E] hover:border-[#6366F1] hover:text-[#6366F1] transition-all duration-200"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border bg-surface hover:border-accent text-fg text-sm font-semibold transition-colors"
             >
-              Download Resume
+              <FileText className="w-4 h-4" aria-hidden="true" />
+              <span>Download resume</span>
             </a>
+
+            <div className="flex items-center gap-2 sm:ml-2">
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-border bg-surface text-muted hover:border-accent hover:text-accent transition-colors"
+              >
+                <GitHubIcon className="w-4 h-4" />
+              </a>
+
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-border bg-surface text-muted hover:border-accent hover:text-accent transition-colors"
+              >
+                <LinkedInIcon className="w-4 h-4" />
+              </a>
+
+              <a
+                href={`mailto:${profile.email}`}
+                aria-label="Email Hareesh Amanchi"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-border bg-surface text-muted hover:border-accent hover:text-accent transition-colors"
+              >
+                <Mail className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-        >
-          <div className="flex gap-5 justify-center">
-            <a
-              href="https://github.com/hareeshamanchi"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#4A4A5E] hover:text-[#F1F0FF] transition-colors duration-150"
-            >
-              <FaGithub size={20} />
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/hareeshamanchi/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#4A4A5E] hover:text-[#F1F0FF] transition-colors duration-150"
-            >
-              <FaLinkedin size={20} />
-            </a>
-          </div>
-        </motion.div>
-      </motion.div>
-
-      <div className="absolute bottom-8 w-full flex flex-col items-center z-10">
-        <span className="font-mono text-[11px] text-[#4A4A5E] mb-1">
-          scroll to explore
-        </span>
-
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-        >
-          <ChevronDown size={16} className="text-[#4A4A5E]" />
-        </motion.div>
+        </div>
       </div>
     </section>
   );

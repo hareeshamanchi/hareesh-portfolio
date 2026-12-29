@@ -1,188 +1,229 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
 import { ExternalLink } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { projects } from "../data/projects.js";
+import { GitHubIcon } from "./Icons.jsx";
 
-const projects = [
-  {
-    title: "Heritage Lens AI",
-    description:
-      "AI-powered cultural heritage platform using Computer Vision to digitize and analyze monument images. Built with Python & Streamlit.",
-    techStack: ["Python", "Streamlit", "OpenCV", "TensorFlow", "AI/ML"],
-    githubUrl: "https://github.com/hareeshamanchi",
-    liveUrl: "https://hareeshamanchi.netlify.app",
-    featured: true,
-    initials: "HL",
-  },
-  {
-    title: "Full Stack Task Manager",
-    description:
-      "End-to-end task management app with React frontend, Node.js + Express backend, and MongoDB database.",
-    techStack: ["React", "Node.js", "Express", "MongoDB", "REST API"],
-    githubUrl: "https://github.com/hareeshamanchi",
-    liveUrl: null,
-    featured: false,
-    initials: "TM",
-  },
-  {
-    title: "ML Sentiment API",
-    description:
-      "FastAPI microservice wrapping a trained sentiment classifier. Deployed to Railway with a minimal React frontend.",
-    techStack: ["Python", "FastAPI", "Scikit-learn", "React", "Railway"],
-    githubUrl: "https://github.com/hareeshamanchi",
-    liveUrl: null,
-    featured: false,
-    initials: "SA",
-  },
-  {
-    title: "Business Dashboard",
-    description:
-      "Employee and inventory management system built with Java and MySQL. Designed for enterprise environments.",
-    techStack: ["Java", "MySQL", "JDBC", "Swing UI"],
-    githubUrl: "https://github.com/hareeshamanchi",
-    liveUrl: null,
-    featured: false,
-    initials: "BD",
-  },
-];
+function ProjectMedia({ src, alt, title, featured }) {
+  const [failed, setFailed] = useState(false);
 
-export default function ProjectsSection() {
-  const featuredProject = projects.find((project) => project.featured);
-  const regularProjects = projects.filter((project) => !project.featured);
+  if (!src || failed) {
+    return null;
+  }
 
   return (
-    <section id="projects" className="bg-[#0A0A0F] py-24 px-4">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          className="text-center mb-14"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <p className="text-xs font-mono tracking-[4px] text-[#6366F1] mb-3">
-            PROJECTS
-          </p>
+    <div
+      className={`overflow-hidden border-b border-border bg-bg-alt ${
+        featured
+          ? "lg:border-b-0 lg:border-r lg:w-5/12 shrink-0"
+          : "aspect-video"
+      }`}
+    >
+      <img
+        src={src}
+        alt={alt || `${title} screenshot`}
+        loading={featured ? "eager" : "lazy"}
+        onError={() => setFailed(true)}
+        className="w-full h-full object-cover object-top"
+      />
+    </div>
+  );
+}
 
-          <h2 className="text-4xl font-bold text-[#F1F0FF] mb-4">
-            Things I've Built
+function CaseStudyDetails({ caseStudy }) {
+  const rows = [
+    { label: "Problem", text: caseStudy.problem },
+    { label: "Constraint", text: caseStudy.constraint },
+    { label: "Decision", text: caseStudy.decision },
+    { label: "Result", text: caseStudy.result },
+  ];
+
+  return (
+    <dl className="space-y-2.5 text-sm leading-relaxed mb-5">
+      {rows.map((row) => (
+        <div key={row.label}>
+          <dt className="inline font-semibold text-fg">{row.label}: </dt>
+          <dd className="inline text-muted">{row.text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export default function ProjectsSection() {
+  const featured = projects.find((p) => p.featured);
+  const others = projects.filter((p) => !p.featured);
+
+  return (
+    <section
+      id="projects"
+      className="bg-bg py-20 px-4 sm:px-6 border-b border-border scroll-mt-16"
+    >
+      <div className="max-w-5xl mx-auto">
+        <div className="mb-10">
+          <p className="text-xs font-mono tracking-widest uppercase text-accent mb-2">
+            Projects
+          </p>
+          <h2 className="text-3xl font-bold tracking-tight text-fg mb-2">
+            Selected Case Studies
           </h2>
-
-          <p className="text-base text-[#8B8BA0]">
-            Real projects — from idea to deployment
+          <p className="text-sm sm:text-base text-muted">
+            Four systems written as concise problem, constraint, decision, and
+            result notes.
           </p>
-        </motion.div>
+        </div>
 
-        {featuredProject && (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="bg-[#111118] border border-[#1E1E2E] rounded-2xl overflow-hidden flex flex-col lg:flex-row hover:border-[#6366F1]/50 hover:-translate-y-1 transition-all duration-300 mb-6"
+        {featured && (
+          <article
+            id={`project-${featured.id}`}
+            className="mb-8 rounded-xl border border-border bg-surface overflow-hidden flex flex-col lg:flex-row scroll-mt-20"
           >
-            <div className="relative lg:w-[40%] w-full min-h-[240px] flex items-center justify-center bg-gradient-to-br from-[#1a1a2e] to-[#16213e]">
-              <span className="text-6xl font-extrabold text-[#6366F1]/30">
-                {featuredProject.initials}
-              </span>
+            <ProjectMedia
+              src={featured.screenshot}
+              alt={featured.screenshotAlt}
+              title={featured.title}
+              featured
+            />
 
-              <span className="absolute top-4 left-4 bg-[#6366F1]/10 text-[#6366F1] text-xs font-mono px-3 py-1 rounded-full border border-[#6366F1]/20">
-                Featured
-              </span>
-            </div>
-
-            <div className="lg:w-[60%] p-8">
-              <h3 className="text-2xl font-bold text-[#F1F0FF] mb-3">
-                {featuredProject.title}
-              </h3>
-
-              <p className="text-base text-[#8B8BA0] leading-relaxed mb-5">
-                {featuredProject.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-6">
-                {featuredProject.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="bg-[#1E1E2E] text-[#8B8BA0] font-mono text-xs px-2.5 py-1 rounded-md"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-4">
-                <a
-                  href={featuredProject.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-[#8B8BA0] hover:text-white"
-                >
-                  <FaGithub size={15} />
-                  Code
-                </a>
-
-                <a
-                  href={featuredProject.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-[#6366F1]"
-                >
-                  <ExternalLink size={15} />
-                  Live Demo
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        )}
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {regularProjects.map((project) => (
-            <div
-              key={project.title}
-              className="bg-[#111118] border border-[#1E1E2E] rounded-2xl overflow-hidden hover:border-[#6366F1]/50 transition-all duration-300"
-            >
-              <div className="h-44 flex items-center justify-center bg-gradient-to-br from-[#1a1a2e] to-[#0f0f1a]">
-                <span className="text-4xl font-extrabold text-[#6366F1]/25">
-                  {project.initials}
+            <div className="p-6 sm:p-8 flex flex-col flex-1">
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-accent-soft text-accent">
+                  Featured
+                </span>
+                <span className="text-xs font-mono text-muted">
+                  {featured.subtitle}
                 </span>
               </div>
 
-              <div className="p-6">
-                <h3 className="text-lg font-semibold text-[#F1F0FF] mb-2">
+              <h3 className="text-2xl font-bold text-fg mb-4">
+                {featured.title}
+              </h3>
+
+              <CaseStudyDetails caseStudy={featured.caseStudy} />
+
+              <ul
+                aria-label={`${featured.title} tech stack`}
+                className="flex flex-wrap gap-1.5 mb-5"
+              >
+                {featured.stack.map((tech) => (
+                  <li
+                    key={tech}
+                    className="px-2.5 py-1 rounded-md text-xs font-mono border border-border bg-bg-alt text-fg"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-auto pt-4 border-t border-border flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                {featured.demoUrl && (
+                  <a
+                    href={featured.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-semibold text-accent hover:underline"
+                  >
+                    <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                    <span>Live demo</span>
+                  </a>
+                )}
+
+                {featured.repos.map((repo) => (
+                  <a
+                    key={repo.url}
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-medium text-muted hover:text-accent transition-colors"
+                  >
+                    <GitHubIcon className="w-4 h-4" />
+                    <span>{repo.label}</span>
+                  </a>
+                ))}
+              </div>
+
+              {featured.demoNote && (
+                <p className="text-xs text-muted mt-3">{featured.demoNote}</p>
+              )}
+            </div>
+          </article>
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {others.map((project) => (
+            <article
+              key={project.id}
+              id={`project-${project.id}`}
+              className="rounded-xl border border-border bg-surface overflow-hidden flex flex-col scroll-mt-20"
+            >
+              <ProjectMedia
+                src={project.screenshot}
+                alt={project.screenshotAlt}
+                title={project.title}
+              />
+
+              <div className="p-6 flex flex-col flex-1">
+                <p className="text-xs font-mono text-muted mb-1">
+                  {project.subtitle}
+                </p>
+                <h3 className="text-xl font-bold text-fg mb-4">
                   {project.title}
                 </h3>
 
-                <p className="text-sm text-[#8B8BA0] mb-4">
-                  {project.description}
-                </p>
+                <CaseStudyDetails caseStudy={project.caseStudy} />
 
-                <div className="flex flex-wrap gap-2 mb-5">
-                  {project.techStack.map((tech) => (
-                    <span
+                <ul
+                  aria-label={`${project.title} tech stack`}
+                  className="flex flex-wrap gap-1.5 mb-5"
+                >
+                  {project.stack.map((tech) => (
+                    <li
                       key={tech}
-                      className="bg-[#1E1E2E] text-[#8B8BA0] font-mono text-xs px-2 py-1 rounded-md"
+                      className="px-2 py-0.5 rounded-md text-xs font-mono border border-border bg-bg-alt text-fg"
                     >
                       {tech}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
 
-                <div className="flex items-center gap-4">
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-[#8B8BA0] hover:text-white"
-                  >
-                    <FaGithub size={15} />
-                    Code
-                  </a>
+                <div className="mt-auto pt-4 border-t border-border flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-semibold text-accent hover:underline"
+                    >
+                      <ExternalLink
+                        className="w-3.5 h-3.5"
+                        aria-hidden="true"
+                      />
+                      <span>Live demo</span>
+                    </a>
+                  )}
 
-                  <span className="text-xs text-[#4A4A5E] font-mono">
-                    In Progress...
-                  </span>
+                  {project.repos.map((repo) => (
+                    <a
+                      key={repo.url}
+                      href={repo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-medium text-muted hover:text-accent transition-colors"
+                    >
+                      <GitHubIcon className="w-3.5 h-3.5" />
+                      <span>{repo.label}</span>
+                    </a>
+                  ))}
+
+                  {!project.demoUrl &&
+                    project.repos.length === 0 &&
+                    project.repoNote && (
+                      <span className="text-xs font-mono text-muted">
+                        {project.repoNote}
+                      </span>
+                    )}
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

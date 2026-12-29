@@ -1,180 +1,78 @@
 import React from "react";
-import { motion } from "framer-motion";
-import {
-  Mail,
-  MapPin,
-  Briefcase,
-  Heart,
-} from "lucide-react";
-
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-
+import { Mail, MapPin, FileText } from "lucide-react";
+import { profile } from "../data/profile.js";
+import { GitHubIcon, LinkedInIcon } from "./Icons.jsx";
 
 export default function ContactSection() {
-  const contactCards = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: "hareeshamanchi@gmail.com",
-      href: "mailto:hareeshamanchi@gmail.com",
-      valueClass: "text-[#6366F1] hover:text-[#818CF8]",
-      iconBg: "bg-[#6366F1]/10",
-      iconColor: "text-[#6366F1]",
-    },
-    {
-      icon: MapPin,
-      label: "Location",
-      value: "Madanapalle, AP",
-      valueClass: "text-[#8B8BA0]",
-      iconBg: "bg-[#6366F1]/10",
-      iconColor: "text-[#6366F1]",
-    },
-    {
-      icon: Briefcase,
-      label: "Status",
-      value: "Open to Work",
-      valueClass: "text-[#10B981]",
-      iconBg: "bg-[#10B981]/10",
-      iconColor: "text-[#10B981]",
-    },
-  ];
-const socialLinks = [
-  {
-    name: "GitHub",
-    icon: FaGithub,
-    url: "https://github.com/hareeshamanchi",
-  },
-  {
-    name: "LinkedIn",
-    icon: FaLinkedin,
-    url: "https://www.linkedin.com/in/hareeshamanchi/",
-  },
-];
   return (
     <>
-      <section id="contact" className="bg-[#0A0A0F] py-24 px-4">
-        <div className="max-w-3xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="text-xs font-mono tracking-[4px] text-[#6366F1] mb-3">
-              CONTACT
+      <section id="contact" className="bg-bg-alt py-20 px-4 sm:px-6 scroll-mt-16">
+        <div className="max-w-5xl mx-auto">
+          <div className="rounded-2xl border border-border bg-surface p-8 sm:p-12">
+            <p className="text-xs font-mono tracking-widest uppercase text-accent mb-2">
+              Contact
             </p>
-
-            <h2 className="text-5xl font-extrabold text-[#F1F0FF] mb-4">
-              Let's Build Something
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-fg mb-3">
+              Let&apos;s talk about 2027 roles
             </h2>
-
-            <p className="text-base text-[#8B8BA0] leading-relaxed max-w-xl mx-auto mb-10">
-              I'm actively looking for internship opportunities in software
-              engineering, full-stack development, and AI/ML. If you have a role
-              or project in mind, I'd love to hear from you.
+            <p className="text-base text-muted max-w-xl leading-relaxed mb-6">
+              {profile.availability}. Reach out directly for software
+              engineering, Java/full-stack, or AI/ML internships and entry-level
+              opportunities.
             </p>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mb-10"
-          >
-            <span className="inline-block px-4 py-1.5 rounded-full border border-[#10B981]/20 bg-[#0D1F17] text-[#10B981] font-mono text-xs">
-              🟢 Available for opportunities · June 2026
-            </span>
-          </motion.div>
+            <p className="inline-flex items-center gap-2 text-sm text-muted mb-8">
+              <MapPin className="w-4 h-4 text-accent" aria-hidden="true" />
+              <span>{profile.location}</span>
+            </p>
 
-          <motion.a
-            href="mailto:hareeshamanchi@gmail.com"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex items-center gap-2 mx-auto w-fit bg-[#6366F1] text-white text-base font-semibold px-8 py-4 rounded-xl hover:bg-[#818CF8] hover:scale-[1.02] transition-all duration-200 mb-12"
-          >
-            <Mail size={18} />
-            <span>Send Me an Email</span>
-          </motion.a>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent hover:bg-accent-hover text-accent-on text-sm font-semibold transition-colors"
+              >
+                <Mail className="w-4 h-4" aria-hidden="true" />
+                <span>{profile.email}</span>
+              </a>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
-            {contactCards.map((card, index) => {
-              const Icon = card.icon;
+              <a
+                href={profile.resumeUrl}
+                download
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border bg-bg hover:border-accent text-fg text-sm font-semibold transition-colors"
+              >
+                <FileText className="w-4 h-4" aria-hidden="true" />
+                <span>Download resume</span>
+              </a>
 
-              return (
-                <motion.div
-                  key={card.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.5,
-                    delay: 0.3 + index * 0.1,
-                  }}
-                  className="bg-[#111118] border border-[#1E1E2E] rounded-xl p-5 flex flex-col items-center text-center gap-2 hover:border-[#6366F1]/40 transition-all duration-300"
-                >
-                  <div className={`${card.iconBg} p-2.5 rounded-xl mb-1`}>
-                    <Icon size={20} className={card.iconColor} />
-                  </div>
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border bg-bg hover:border-accent text-fg text-sm font-medium transition-colors"
+              >
+                <GitHubIcon className="w-4 h-4" />
+                <span>GitHub</span>
+              </a>
 
-                  <span className="text-xs text-[#4A4A5E] font-mono uppercase tracking-wide">
-                    {card.label}
-                  </span>
-
-                  {card.href ? (
-                    <a
-                      href={card.href}
-                      className={`text-sm font-medium transition-colors ${card.valueClass}`}
-                    >
-                      {card.value}
-                    </a>
-                  ) : (
-                    <span
-                      className={`text-sm font-medium ${card.valueClass}`}
-                    >
-                      {card.value}
-                    </span>
-                  )}
-                </motion.div>
-              );
-            })}
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border bg-bg hover:border-accent text-fg text-sm font-medium transition-colors"
+              >
+                <LinkedInIcon className="w-4 h-4" />
+                <span>LinkedIn</span>
+              </a>
+            </div>
           </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.6 }}
-            className="flex justify-center gap-4 mb-16 flex-wrap"
-          >
-            {socialLinks.map((social) => {
-              const Icon = social.icon;
-
-              return (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-[#111118] border border-[#1E1E2E] rounded-xl px-5 py-3 flex items-center gap-2 text-sm text-[#8B8BA0] font-medium hover:border-[#6366F1]/50 hover:text-[#F1F0FF] transition-all duration-200"
-                >
-                  <Icon size={16} />
-                  <span>{social.name}</span>
-                </a>
-              );
-            })}
-          </motion.div>
         </div>
       </section>
 
-      <footer className="bg-[#0A0A0F] border-t border-[#1E1E2E] py-8 px-4 text-center">
-        <p className="font-mono text-xs text-[#4A4A5E] flex items-center justify-center gap-1 flex-wrap">
-          <span>© 2026 Hareesh Amanchi · Built with</span>
-          <Heart size={12} />
-          <span>React & Tailwind CSS</span>
-        </p>
+      <footer className="bg-bg border-t border-border py-8 px-4 sm:px-6">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted font-mono">
+          <p>© 2026 {profile.name}</p>
+          <p>Built with Vite, React &amp; Tailwind CSS</p>
+        </div>
       </footer>
     </>
   );
